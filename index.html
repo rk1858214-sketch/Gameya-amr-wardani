@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوحة متابعة جمعية عمرو ورداني</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     :root {
       --background: #f8fafc;
@@ -141,6 +143,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2 no-print">
+        <button id="btnCloudSync" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] transition cursor-pointer" title="المزامنة السحابية بين الموبايل والكمبيوتر">
+          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span>
+          <span id="cloudStatusLabel">المزامنة السحابية</span>
+        </button>
         <button id="btnThemeToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] transition cursor-pointer" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر">
           <span id="themeIcon">🌙</span>
         </button>
@@ -494,12 +500,109 @@
     </div>
   </div>
 
+  <!-- Cloud Sync (Supabase) Modal -->
+  <div id="cloudModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/50 backdrop-blur-[1px]">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <div class="space-y-0.5">
+          <h2 class="text-base font-bold text-[var(--foreground)]">المزامنة السحابية (Supabase)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">زامِن أقساطك بين الموبايل والكمبيوتر فوراً</p>
+        </div>
+        <button id="btnCloseCloud" type="button" class="rounded-lg p-1.5 hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer" aria-label="إغلاق">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Connected View -->
+      <div id="cloudConnectedView" class="hidden space-y-3">
+        <div class="rounded-xl border border-success-50 bg-success-15 p-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--success)]">● متصل ومتزامن</span>
+            <span id="cloudLastSync" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+          </div>
+          <div id="cloudUserEmail" class="text-xs font-medium text-[var(--foreground)] break-all"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnForceSyncPush" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            مزامنة الآن ↻
+          </button>
+          <button id="btnCloudSignOut" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition cursor-pointer">
+            تسجيل الخروج
+          </button>
+        </div>
+        <button id="btnToggleCloudCfgInConnected" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">
+          تعديل بيانات مشروع Supabase
+        </button>
+      </div>
+
+      <!-- Step 1: Supabase Config -->
+      <div id="cloudConfigSection" class="rounded-xl border border-[var(--border)] bg-secondary-40 p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-[var(--foreground)]">1) بيانات مشروع Supabase (مرة واحدة)</span>
+          <span id="cloudCfgSavedBadge" class="hidden text-xs text-[var(--success)] font-medium">محفوظ ✓</span>
+        </div>
+        <label class="block space-y-1 text-xs">
+          <span class="text-[var(--muted-foreground)]">Project URL</span>
+          <input id="sbUrlInput" type="url" dir="ltr" placeholder="https://xxxx.supabase.co" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+        </label>
+        <label class="block space-y-1 text-xs">
+          <span class="text-[var(--muted-foreground)]">Anon / Publishable Key (ليس service_role)</span>
+          <input id="sbKeyInput" type="text" dir="ltr" placeholder="eyJ... أو sb_publishable_..." class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+        </label>
+        <div class="flex items-center justify-between gap-2">
+          <button id="btnSaveSbConfig" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            حفظ الاتصال
+          </button>
+          <button id="btnClearSbConfig" type="button" class="text-xs text-[var(--error)] hover:underline cursor-pointer">مسح</button>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          تقدر تجيبهم من: <span dir="ltr" class="font-medium">Project Settings → API</span>. ومرفق ملف <code class="px-1 rounded bg-[var(--secondary)]" dir="ltr">supabase_setup.sql</code> في الريبو لتشغيله مرة واحدة في SQL Editor.
+        </p>
+      </div>
+
+      <!-- Step 2: Email/Password Auth -->
+      <div id="cloudAuthSection" class="space-y-3">
+        <div class="text-xs font-semibold text-[var(--foreground)]">2) تسجيل الدخول أو إنشاء حساب</div>
+        <form id="cloudAuthForm" class="space-y-2.5">
+          <label class="block space-y-1 text-xs">
+            <span class="text-[var(--muted-foreground)]">البريد الإلكتروني</span>
+            <input id="cloudEmail" type="email" dir="ltr" required placeholder="name@example.com" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="text-[var(--muted-foreground)]">كلمة المرور</span>
+            <input id="cloudPassword" type="password" dir="ltr" minlength="6" required placeholder="6 أحرف أو أكثر" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          </label>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="btnCloudSignIn" type="submit" class="py-2 px-3 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              تسجيل الدخول
+            </button>
+            <button id="btnCloudSignUp" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">
+              إنشاء حساب جديد
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="cloudMessage" class="hidden rounded-lg px-3 py-2 text-xs"></div>
+
+      <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+        البيانات محمية بـ <strong>Row Level Security</strong> — لا يمكن لأي شخص غيرك قراءة أو تعديل سجل جمعيتك. وفي حالة انقطاع الإنترنت يستمر الحفظ محلياً تلقائياً.
+      </p>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs font-medium text-[var(--foreground)] shadow-lg"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'gameya_dashboard_state_v1';
+      const SB_CFG_STORAGE_KEY = 'gameya_supabase_cfg_v1';
+      // Optional: embed your public Supabase Project URL & Anon/Publishable Key here
+      // (Safe ONLY when Row Level Security is enabled via supabase_setup.sql; NEVER use service_role key!)
+      const DEFAULT_SUPABASE_URL = '';
+      const DEFAULT_SUPABASE_ANON_KEY = '';
+      const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
       const AR_MONTHS = [
         'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
         'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
@@ -525,7 +628,8 @@
           netPayoutMode: false,
           simRate: 18,
           simMonths: null
-        }
+        },
+        updatedAt: null
       };
 
       let state = loadState();
@@ -543,18 +647,26 @@
             paid: parsed.paid || {},
             payoutReceived: parsed.payoutReceived || {},
             notes: parsed.notes || {},
-            ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
+            ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) },
+            updatedAt: parsed.updatedAt || null
           };
         } catch (e) {
           return structuredClone(DEFAULT_STATE);
         }
       }
 
-      function saveState() {
+      function saveState(opts = {}) {
+        const fromRemote = Boolean(opts.fromRemote);
+        if (!fromRemote) {
+          state.updatedAt = new Date().toISOString();
+        }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
           // Ignore storage quota errors in sandboxed iframes
+        }
+        if (!fromRemote && typeof scheduleCloudPush === 'function') {
+          scheduleCloudPush();
         }
       }
 
@@ -1511,9 +1623,11 @@
       }
 
       // Tabs
-      function switchTab(tabName) {
+      function switchTab(tabName, opts = {}) {
         state.ui.tab = tabName;
-        saveState();
+        if (opts.persist !== false) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
         document.querySelectorAll('.tab-btn').forEach(btn => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
@@ -1540,7 +1654,7 @@
         renderMatrix(rows, metrics);
         renderSchedule(rows);
         renderAnalytics(rows, metrics);
-        switchTab(state.ui.tab || 'overview');
+        switchTab(state.ui.tab || 'overview', { persist: false });
       }
 
       // Actions
@@ -1746,7 +1860,8 @@
               paid: parsed.paid || {},
               payoutReceived: parsed.payoutReceived || {},
               notes: parsed.notes || {},
-              ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
+              ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) },
+              updatedAt: new Date().toISOString()
             };
             saveState();
             renderAll();
@@ -1809,6 +1924,450 @@
         window.dispatchEvent(new Event('themechange'));
       });
       syncThemeIcon();
+
+      // ==========================================================
+      // Supabase Cloud Sync Engine (Auth + Realtime + Offline Safe)
+      // ==========================================================
+      let sbClient = null;
+      let sbUser = null;
+      let sbChannel = null;
+      let sbPushTimer = null;
+      let sbLastSyncAt = null;
+      let sbStatus = 'idle'; // idle | unconfigured | connecting | syncing | synced | error | offline
+
+      function loadSbConfig() {
+        try {
+          const raw = localStorage.getItem(SB_CFG_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.url && p.anonKey) return p;
+          }
+        } catch (e) {}
+        if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
+          return { url: DEFAULT_SUPABASE_URL, anonKey: DEFAULT_SUPABASE_ANON_KEY };
+        }
+        return { url: '', anonKey: '' };
+      }
+
+      function saveSbConfig(url, anonKey) {
+        try {
+          localStorage.setItem(SB_CFG_STORAGE_KEY, JSON.stringify({ url, anonKey }));
+        } catch (e) {}
+      }
+
+      function clearSbConfig() {
+        try {
+          localStorage.removeItem(SB_CFG_STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      function isForbiddenSecretKey(key) {
+        const k = String(key || '').trim();
+        if (k.startsWith('sb_secret_')) return true;
+        // Detect JWT with role: "service_role"
+        if (k.split('.').length === 3) {
+          try {
+            const payload = JSON.parse(atob(k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+            if (payload && payload.role === 'service_role') return true;
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      function setCloudMsg(text, tone = 'info') {
+        const el = document.getElementById('cloudMessage');
+        if (!el) return;
+        if (!text) {
+          el.classList.add('hidden');
+          return;
+        }
+        const styles = {
+          info: 'bg-secondary-60 text-[var(--foreground)] border border-[var(--border)]',
+          success: 'bg-success-15 text-[var(--success)] border border-success-50',
+          warning: 'bg-warning-15 text-[var(--warning)] border border-[var(--border)]',
+          error: 'bg-error-10 text-[var(--error)] border border-[var(--border)]'
+        };
+        el.className = `rounded-lg px-3 py-2 text-xs ${styles[tone] || styles.info}`;
+        el.textContent = text;
+      }
+
+      function updateCloudBadge() {
+        const dot = document.getElementById('cloudStatusDot');
+        const label = document.getElementById('cloudStatusLabel');
+        const lastEl = document.getElementById('cloudLastSync');
+        const emailEl = document.getElementById('cloudUserEmail');
+        const connectedView = document.getElementById('cloudConnectedView');
+        const authSection = document.getElementById('cloudAuthSection');
+        const cfgSection = document.getElementById('cloudConfigSection');
+        const cfgSavedBadge = document.getElementById('cloudCfgSavedBadge');
+        if (!dot || !label) return;
+
+        const cfg = loadSbConfig();
+        const hasCfg = Boolean(cfg.url && cfg.anonKey);
+        if (cfgSavedBadge) cfgSavedBadge.classList.toggle('hidden', !hasCfg);
+
+        const map = {
+          unconfigured: { color: 'var(--muted-foreground)', text: 'ربط السحابة' },
+          idle: { color: 'var(--muted-foreground)', text: 'تسجيل الدخول' },
+          connecting: { color: 'var(--warning)', text: 'جاري الاتصال...' },
+          syncing: { color: 'var(--warning)', text: 'جاري الحفظ...' },
+          synced: { color: 'var(--success)', text: 'متزامن ✓' },
+          offline: { color: 'var(--warning)', text: 'محلي فقط' },
+          error: { color: 'var(--error)', text: 'خطأ مزامنة' }
+        };
+        const st = map[sbStatus] || map.idle;
+        dot.style.background = st.color;
+        label.textContent = st.text;
+
+        if (connectedView && authSection) {
+          const isLoggedIn = Boolean(sbUser);
+          connectedView.classList.toggle('hidden', !isLoggedIn);
+          authSection.classList.toggle('hidden', isLoggedIn);
+          if (isLoggedIn) {
+            if (emailEl) emailEl.textContent = sbUser.email || 'مستخدم مسجل';
+            if (lastEl) {
+              lastEl.textContent = sbLastSyncAt
+                ? `آخر مزامنة: ${sbLastSyncAt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}`
+                : '';
+            }
+            if (cfgSection && !cfgSection.dataset.manualOpen) {
+              cfgSection.classList.add('hidden');
+            }
+          } else {
+            if (cfgSection) {
+              cfgSection.classList.remove('hidden');
+              delete cfgSection.dataset.manualOpen;
+            }
+          }
+        }
+      }
+
+      function normalizeCloudState(cloudData, cloudUpdatedAt) {
+        return {
+          config: { ...DEFAULT_STATE.config, ...(cloudData.config || {}) },
+          paid: cloudData.paid || {},
+          payoutReceived: cloudData.payoutReceived || {},
+          notes: cloudData.notes || {},
+          ui: { ...DEFAULT_STATE.ui, ...(cloudData.ui || {}) },
+          updatedAt: cloudData.updatedAt || cloudUpdatedAt || new Date().toISOString()
+        };
+      }
+
+      function hasMeaningfulLocalData() {
+        const defaultCfg = JSON.stringify(DEFAULT_STATE.config);
+        const currentCfg = JSON.stringify(state.config || {});
+        return Boolean(
+          Object.keys(state.paid || {}).length > 0 ||
+          Object.keys(state.payoutReceived || {}).length > 0 ||
+          Object.keys(state.notes || {}).length > 0 ||
+          currentCfg !== defaultCfg
+        );
+      }
+
+      async function pushStateToCloud(showSuccessToast = false) {
+        if (!sbClient || !sbUser) return;
+        if (!navigator.onLine) {
+          sbStatus = 'offline';
+          updateCloudBadge();
+          return;
+        }
+        sbStatus = 'syncing';
+        updateCloudBadge();
+        try {
+          const payload = { ...state, _clientId: CLIENT_ID };
+          const { error } = await sbClient
+            .from('gameya_state')
+            .upsert({
+              user_id: sbUser.id,
+              data: payload,
+              updated_at: state.updatedAt || new Date().toISOString()
+            }, { onConflict: 'user_id' });
+          if (error) throw error;
+          sbLastSyncAt = new Date();
+          sbStatus = 'synced';
+          updateCloudBadge();
+          if (showSuccessToast) showToast('تمت المزامنة مع السحابة ✓');
+        } catch (err) {
+          console.error('Supabase push error:', err);
+          sbStatus = 'error';
+          updateCloudBadge();
+          setCloudMsg(`تعذّر الحفظ السحابي: ${err.message || err}. البيانات محفوظة محلياً.`, 'error');
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!sbClient || !sbUser) return;
+        clearTimeout(sbPushTimer);
+        sbStatus = 'syncing';
+        updateCloudBadge();
+        sbPushTimer = setTimeout(() => { pushStateToCloud(false); }, 450);
+      }
+
+      async function pullAndMergeCloud() {
+        if (!sbClient || !sbUser) return;
+        sbStatus = 'syncing';
+        updateCloudBadge();
+        try {
+          const { data: row, error } = await sbClient
+            .from('gameya_state')
+            .select('data, updated_at')
+            .eq('user_id', sbUser.id)
+            .maybeSingle();
+          if (error) throw error;
+
+          if (!row) {
+            // First time for this account: upload local state to cloud
+            await pushStateToCloud(false);
+            setCloudMsg('تم إنشاء سجلك السحابي وحفظ بياناتك الحالية بنجاح ✓', 'success');
+            return;
+          }
+
+          const cloudTs = Date.parse(row.updated_at || (row.data && row.data.updatedAt) || 0) || 0;
+          const localTs = Date.parse(state.updatedAt || 0) || 0;
+
+          if (!hasMeaningfulLocalData() || cloudTs >= localTs) {
+            state = normalizeCloudState(row.data || {}, row.updated_at);
+            saveState({ fromRemote: true });
+            renderAll();
+            sbLastSyncAt = new Date();
+            sbStatus = 'synced';
+            updateCloudBadge();
+          } else {
+            // Local has newer unsynced changes → push them up
+            await pushStateToCloud(false);
+          }
+        } catch (err) {
+          console.error('Supabase pull error:', err);
+          sbStatus = 'error';
+          updateCloudBadge();
+          setCloudMsg(`تعذّر جلب البيانات: ${err.message || err}. تأكد من تشغيل ملف supabase_setup.sql`, 'error');
+        }
+      }
+
+      function unsubscribeRealtime() {
+        if (sbClient && sbChannel) {
+          try { sbClient.removeChannel(sbChannel); } catch (e) {}
+          sbChannel = null;
+        }
+      }
+
+      function subscribeRealtime() {
+        unsubscribeRealtime();
+        if (!sbClient || !sbUser) return;
+        sbChannel = sbClient
+          .channel('gameya_sync_' + sbUser.id)
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'gameya_state',
+              filter: `user_id=eq.${sbUser.id}`
+            },
+            (payload) => {
+              const row = payload && payload.new;
+              if (!row || !row.data) return;
+              if (row.data._clientId === CLIENT_ID) return; // Ignore our own echo
+              const cloudTs = Date.parse(row.updated_at || row.data.updatedAt || 0) || 0;
+              const localTs = Date.parse(state.updatedAt || 0) || 0;
+              if (cloudTs >= localTs) {
+                state = normalizeCloudState(row.data, row.updated_at);
+                saveState({ fromRemote: true });
+                renderAll();
+                sbLastSyncAt = new Date();
+                sbStatus = 'synced';
+                updateCloudBadge();
+                showToast('تم تحديث البيانات من جهاز آخر ✓');
+              }
+            }
+          )
+          .subscribe();
+      }
+
+      async function initSupabaseClient() {
+        unsubscribeRealtime();
+        sbClient = null;
+        sbUser = null;
+        const cfg = loadSbConfig();
+        if (!cfg.url || !cfg.anonKey) {
+          sbStatus = 'unconfigured';
+          updateCloudBadge();
+          return false;
+        }
+        if (typeof window.supabase === 'undefined' || !window.supabase.createClient) {
+          sbStatus = 'offline';
+          updateCloudBadge();
+          setCloudMsg('مكتبة Supabase لم تُحمّل (تأكد من الاتصال بالإنترنت).', 'warning');
+          return false;
+        }
+        try {
+          sbStatus = 'connecting';
+          updateCloudBadge();
+          sbClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+          const { data: sessData } = await sbClient.auth.getSession();
+          sbUser = sessData && sessData.session ? sessData.session.user : null;
+          if (sbUser) {
+            await pullAndMergeCloud();
+            subscribeRealtime();
+          } else {
+            sbStatus = 'idle';
+            updateCloudBadge();
+          }
+          sbClient.auth.onAuthStateChange(async (event, session) => {
+            const nextUser = session && session.user ? session.user : null;
+            const changed = (nextUser && nextUser.id) !== (sbUser && sbUser.id);
+            sbUser = nextUser;
+            if (sbUser && (event === 'SIGNED_IN' || changed)) {
+              await pullAndMergeCloud();
+              subscribeRealtime();
+            } else if (!sbUser) {
+              unsubscribeRealtime();
+              sbStatus = 'idle';
+              updateCloudBadge();
+            }
+          });
+          return true;
+        } catch (err) {
+          console.error('Supabase init error:', err);
+          sbStatus = 'error';
+          updateCloudBadge();
+          setCloudMsg(`خطأ في إعداد Supabase: ${err.message || err}`, 'error');
+          return false;
+        }
+      }
+
+      // Cloud Modal UI wiring
+      const cloudModal = document.getElementById('cloudModal');
+      function openCloudModal() {
+        const cfg = loadSbConfig();
+        document.getElementById('sbUrlInput').value = cfg.url || '';
+        document.getElementById('sbKeyInput').value = cfg.anonKey || '';
+        setCloudMsg('');
+        updateCloudBadge();
+        cloudModal.classList.remove('hidden');
+      }
+      function closeCloudModal() {
+        cloudModal.classList.add('hidden');
+      }
+      document.getElementById('btnCloudSync').addEventListener('click', openCloudModal);
+      document.getElementById('btnCloseCloud').addEventListener('click', closeCloudModal);
+      cloudModal.addEventListener('click', (e) => {
+        if (e.target.id === 'cloudModal') closeCloudModal();
+      });
+
+      document.getElementById('btnToggleCloudCfgInConnected').addEventListener('click', () => {
+        const sec = document.getElementById('cloudConfigSection');
+        const opening = sec.classList.contains('hidden');
+        sec.classList.toggle('hidden', !opening);
+        if (opening) sec.dataset.manualOpen = '1';
+        else delete sec.dataset.manualOpen;
+      });
+
+      document.getElementById('btnSaveSbConfig').addEventListener('click', async () => {
+        const url = document.getElementById('sbUrlInput').value.trim().replace(/\/+$/, '');
+        const key = document.getElementById('sbKeyInput').value.trim();
+        if (!url || !url.startsWith('https://') || !key) {
+          setCloudMsg('من فضلك أدخل Project URL صحيح يبدأ بـ https:// و Anon/Publishable Key.', 'warning');
+          return;
+        }
+        if (isForbiddenSecretKey(key)) {
+          setCloudMsg('تحذير أمني: هذا مفتاح سري (service_role / secret)! استخدم فقط المفتاح العام (anon / publishable).', 'error');
+          return;
+        }
+        saveSbConfig(url, key);
+        setCloudMsg('تم حفظ إعدادات المشروع ✓ — سجّل دخولك الآن بالبريد وكلمة المرور.', 'success');
+        await initSupabaseClient();
+      });
+
+      document.getElementById('btnClearSbConfig').addEventListener('click', () => {
+        clearSbConfig();
+        unsubscribeRealtime();
+        sbClient = null;
+        sbUser = null;
+        sbStatus = 'unconfigured';
+        document.getElementById('sbUrlInput').value = '';
+        document.getElementById('sbKeyInput').value = '';
+        updateCloudBadge();
+        setCloudMsg('تم مسح إعدادات Supabase من هذا المتصفح.', 'info');
+      });
+
+      document.getElementById('cloudAuthForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!sbClient) {
+          setCloudMsg('احفظ بيانات مشروع Supabase أولاً (الخطوة 1).', 'warning');
+          return;
+        }
+        const email = document.getElementById('cloudEmail').value.trim();
+        const password = document.getElementById('cloudPassword').value;
+        setCloudMsg('جاري تسجيل الدخول...', 'info');
+        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          setCloudMsg(`فشل تسجيل الدخول: ${error.message}`, 'error');
+          return;
+        }
+        setCloudMsg('تم تسجيل الدخول والمزامنة بنجاح ✓', 'success');
+        showToast('تم ربط السحابة بنجاح ✓');
+        document.getElementById('cloudPassword').value = '';
+      });
+
+      document.getElementById('btnCloudSignUp').addEventListener('click', async () => {
+        if (!sbClient) {
+          setCloudMsg('احفظ بيانات مشروع Supabase أولاً (الخطوة 1).', 'warning');
+          return;
+        }
+        const email = document.getElementById('cloudEmail').value.trim();
+        const password = document.getElementById('cloudPassword').value;
+        if (!email || password.length < 6) {
+          setCloudMsg('اكتب بريد إلكتروني صحيح وكلمة مرور لا تقل عن 6 أحرف.', 'warning');
+          return;
+        }
+        setCloudMsg('جاري إنشاء الحساب...', 'info');
+        const { data, error } = await sbClient.auth.signUp({ email, password });
+        if (error) {
+          setCloudMsg(`تعذّر إنشاء الحساب: ${error.message}`, 'error');
+          return;
+        }
+        if (data && data.session) {
+          setCloudMsg('تم إنشاء الحساب وتسجيل الدخول ومزامنة بياناتك ✓', 'success');
+          showToast('أهلاً بك! تم تفعيل المزامنة ✓');
+        } else {
+          setCloudMsg('تم إنشاء الحساب! افحص بريدك الإلكتروني لتأكيد الحساب (أو أوقف Confirm Email من Supabase Auth للدخول المباشر).', 'warning');
+        }
+      });
+
+      document.getElementById('btnCloudSignOut').addEventListener('click', async () => {
+        if (sbClient) await sbClient.auth.signOut();
+        unsubscribeRealtime();
+        sbUser = null;
+        sbStatus = 'idle';
+        updateCloudBadge();
+        setCloudMsg('تم تسجيل الخروج. بياناتك ما زالت محفوظة محلياً.', 'info');
+        showToast('تم تسجيل الخروج');
+      });
+
+      document.getElementById('btnForceSyncPush').addEventListener('click', async () => {
+        await pullAndMergeCloud();
+        if (hasMeaningfulLocalData()) {
+          await pushStateToCloud(true);
+        } else {
+          showToast('تم تحديث البيانات من السحابة ✓');
+        }
+      });
+
+      window.addEventListener('online', () => {
+        if (sbClient && sbUser) {
+          pushStateToCloud(false);
+          subscribeRealtime();
+        }
+      });
+      window.addEventListener('offline', () => {
+        if (sbUser) {
+          sbStatus = 'offline';
+          updateCloudBadge();
+        }
+      });
+
+      initSupabaseClient();
 
       // Initial render
       renderAll();
