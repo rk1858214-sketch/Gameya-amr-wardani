@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة متابعة جمعية عمرو ورداني</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-rgb: 37, 99, 235;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-rgb: 241, 245, 249;
+      --secondary-foreground: #1e293b;
+      --accent: #0ea5e9;
+      --link: #2563eb;
+      --success: #16a34a;
+      --success-rgb: 22, 163, 74;
+      --warning: #d97706;
+      --warning-rgb: 217, 119, 6;
+      --error: #dc2626;
+      --error-rgb: 220, 38, 38;
+      --chart-1: #2563eb;
+      --chart-2: #16a34a;
+      --chart-3: #94a3b8;
+      --chart-4: #d97706;
+      --chart-5: #7c3aed;
+      --chart-6: #0891b2;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #0f172a;
+      --card: #111827;
+      --sidebar: #0f172a;
+      --card-border: #1f2937;
+      --border: #243044;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-rgb: 59, 130, 246;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-rgb: 30, 41, 59;
+      --secondary-foreground: #e2e8f0;
+      --accent: #38bdf8;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --success-rgb: 34, 197, 94;
+      --warning: #f59e0b;
+      --warning-rgb: 245, 158, 11;
+      --error: #ef4444;
+      --error-rgb: 239, 68, 68;
+      --chart-1: #60a5fa;
+      --chart-2: #22c55e;
+      --chart-3: #94a3b8;
+      --chart-4: #f59e0b;
+      --chart-5: #a78bfa;
+      --chart-6: #22d3ee;
+    }
+    /* Cross-browser soft opacity utilities (replaces Tailwind arbitrary var()/opacity) */
+    .bg-error-10 { background-color: rgba(var(--error-rgb), 0.10); }
+    .hover\:bg-error-10:hover { background-color: rgba(var(--error-rgb), 0.10); }
+    .bg-primary-5 { background-color: rgba(var(--primary-rgb), 0.06); }
+    .bg-primary-15 { background-color: rgba(var(--primary-rgb), 0.15); }
+    .bg-primary-20 { background-color: rgba(var(--primary-rgb), 0.20); }
+    .bg-secondary-40 { background-color: rgba(var(--secondary-rgb), 0.40); }
+    .hover\:bg-secondary-40:hover { background-color: rgba(var(--secondary-rgb), 0.40); }
+    .bg-secondary-50 { background-color: rgba(var(--secondary-rgb), 0.55); }
+    .bg-secondary-60 { background-color: rgba(var(--secondary-rgb), 0.65); }
+    .bg-success-5 { background-color: rgba(var(--success-rgb), 0.07); }
+    .bg-success-15 { background-color: rgba(var(--success-rgb), 0.15); }
+    .bg-success-20 { background-color: rgba(var(--success-rgb), 0.20); }
+    .bg-warning-15 { background-color: rgba(var(--warning-rgb), 0.15); }
+    .bg-warning-20 { background-color: rgba(var(--warning-rgb), 0.20); }
+    .border-primary-50 { border-color: rgba(var(--primary-rgb), 0.50); }
+    .border-success-50 { border-color: rgba(var(--success-rgb), 0.50); }
+    .ring-primary-20 { --tw-ring-color: rgba(var(--primary-rgb), 0.25); }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    /* Smooth custom scrollbars for horizontal tabs & tables */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .tile-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
+    .chart-tooltip {
+      pointer-events: none;
+      transition: opacity 120ms ease, transform 120ms ease;
+    }
+    input[type="date"] {
+      color-scheme: light dark;
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gameya_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="min-w-0 space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">لوحة متابعة جمعية عمرو ورداني</h1>
+          <span id="liveMonthBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]"></span>
+        </div>
+        <p id="headerSubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button id="btnThemeToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] transition cursor-pointer" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تصدير CSV
+        </button>
+        <button id="btnBackup" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          نسخ احتياطي
+        </button>
+        <button id="btnSettings" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          الإعدادات
+        </button>
+      </div>
+    </header>
+
+    <!-- Due Alert Banner (shown only if there are unpaid installments due up to today) -->
+    <div id="dueBanner" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
+      <div class="flex items-start gap-2.5 min-w-0">
+        <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-warning-15 text-[var(--warning)] text-xs font-bold">!</span>
+        <div class="min-w-0 space-y-0.5">
+          <div id="dueBannerTitle" class="text-sm font-semibold text-[var(--foreground)]"></div>
+          <div id="dueBannerDesc" class="text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+      </div>
+      <button id="btnMarkDuePaid" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+        تحديد الكل كمدفوع
+      </button>
+    </div>
+
+    <!-- KPI Cards -->
+    <section id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></section>
+
+    <!-- Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-[var(--border)] pb-2 no-print" role="tablist">
+      <button data-tab="overview" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer" role="tab">نظرة عامة</button>
+      <button data-tab="schedule" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer" role="tab">جدول الأقساط (50 شهر)</button>
+      <button data-tab="analytics" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer" role="tab">التحليل والتخطيط</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <main id="tab-overview" class="tab-panel space-y-5">
+      <!-- Two Payout Highlight Cards -->
+      <section id="payoutCards" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></section>
+
+      <!-- Cashflow Chart + Milestones -->
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <div class="xl:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">مسار السيولة وصافي المركز المالي</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">مقارنة إجمالي المدفوع والمقبوض وصافي الرصيد على مدار 50 شهر</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-1)"></span>صافي المركز</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-2)"></span>إجمالي المقبوض</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-3)"></span>إجمالي المدفوع</span>
+            </div>
+          </div>
+          <div id="cashflowChartWrap" class="relative w-full overflow-x-auto">
+            <svg id="cashflowSvg" class="w-full min-w-[540px] block" height="270" role="img" aria-label="رسم بياني لمسار السيولة"></svg>
+            <div id="chartTooltip" class="chart-tooltip hidden absolute z-10 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 shadow-lg text-xs space-y-1"></div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">المحطات الرئيسية</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">أهم التواريخ الفاصلة في عمر الجمعية</p>
+          </div>
+          <div id="milestonesList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- 50-Month Visual Tracker Matrix -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">خريطة الأقساط (50 شهر)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">اضغط على أي شهر لتسجيل دفعه أو إلغائه فوراً</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-success-20 border border-[var(--success)]"></span>مدفوع</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-warning-20 border border-[var(--warning)]"></span>مستحق</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-primary-20 border border-[var(--primary)]"></span>شهر قبض</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[var(--secondary)] border border-[var(--border)]"></span>قادم</span>
+          </div>
+        </div>
+        <div id="monthMatrix" class="tile-grid"></div>
+        <div id="matrixSummary" class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2"></div>
+      </section>
+    </main>
+
+    <!-- TAB 2: SCHEDULE -->
+    <section id="tab-schedule" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 no-print">
+        <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <input id="scheduleSearch" type="text" placeholder="ابحث بالشهر أو رقم النفر أو ملاحظة..." class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterStatus" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+              <option value="all">كل الحالات</option>
+              <option value="paid">المدفوع</option>
+              <option value="due">المستحق (غير مدفوع)</option>
+              <option value="upcoming">القادم</option>
+              <option value="payout">شهور القبض</option>
+            </select>
+            <select id="filterYear" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+              <option value="all">كل السنوات</option>
+            </select>
+            <button id="btnScheduleMarkDue" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] hover:opacity-85 text-[var(--secondary-foreground)] border border-[var(--border)] transition cursor-pointer">
+              تسديد المستحق حتى اليوم
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="scheduleCount"></span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input id="toggleNetPayoutMode" type="checkbox" class="accent-[var(--primary)]" />
+            عرض صافي القبض بعد خصم قسط الشهر
+          </label>
+        </div>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead class="bg-secondary-60 border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+              <tr>
+                <th class="py-3 px-3 font-medium">مدفوع</th>
+                <th class="py-3 px-3 font-medium">النفر</th>
+                <th class="py-3 px-3 font-medium">التاريخ</th>
+                <th class="py-3 px-3 font-medium">الحالة</th>
+                <th class="py-3 px-3 font-medium">القسط</th>
+                <th class="py-3 px-3 font-medium">القبض</th>
+                <th class="py-3 px-3 font-medium">تراكمي المدفوع</th>
+                <th class="py-3 px-3 font-medium">صافي المركز</th>
+                <th class="py-3 px-3 font-medium">ملاحظة / وسيلة الدفع</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mobile Card List -->
+      <div id="scheduleMobileList" class="md:hidden space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 3: ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel hidden space-y-5">
+      <!-- Summary Stats Grid -->
+      <div id="analyticsStats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- Annual Breakdown -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">الملخص السنوي للتدفقات</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">إجمالي ما ستدفعه وتقبضه في كل سنة ميلادية</p>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="annualChartSvg" class="w-full min-w-[320px] block" height="230" role="img" aria-label="رسم بياني للتدفقات السنوية"></svg>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">تفاصيل السنوات</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">توزيع الـ 50 شهر من 2026 إلى 2030</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse text-xs sm:text-sm">
+              <thead class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+                <tr>
+                  <th class="py-2 px-2 font-medium">السنة</th>
+                  <th class="py-2 px-2 font-medium">الشهور</th>
+                  <th class="py-2 px-2 font-medium">المدفوع المقرر</th>
+                  <th class="py-2 px-2 font-medium">القبض</th>
+                  <th class="py-2 px-2 font-medium">الصافي</th>
+                </tr>
+              </thead>
+              <tbody id="annualTableBody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- What-if Yield Simulator -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">حاسبة استثمار القبض الأول (تقديرية)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">شوف لو شغّلت مبلغ القبض الأول في شهادة أو صندوق بعائد سنوي لحد نهاية الجمعية</p>
+          </div>
+          <span id="simAmountBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">العائد السنوي المتوقع</span>
+              <span id="simRateLabel" class="font-bold tabular-nums text-[var(--foreground)]">18%</span>
+            </div>
+            <input id="simRate" type="range" min="0" max="35" step="0.5" value="18" class="w-full accent-[var(--primary)] cursor-pointer" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+              <span>0%</span><span>18%</span><span>35%</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">مدة الاستثمار (بالشهور)</span>
+              <span id="simMonthsLabel" class="font-bold tabular-nums text-[var(--foreground)]"></span>
+            </div>
+            <input id="simMonths" type="range" min="1" max="40" step="1" value="39" class="w-full accent-[var(--primary)] cursor-pointer" />
+            <div id="simMonthsHints" class="flex justify-between text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+
+          <div class="rounded-xl bg-secondary-60 border border-[var(--border)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">إجمالي العائد البسيط</span>
+              <span id="simSimpleReturn" class="font-bold tabular-nums text-[var(--success)]"></span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">إجمالي العائد المركب (شهرياً)</span>
+              <span id="simCompoundReturn" class="font-bold tabular-nums text-[var(--success)]"></span>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-[var(--border)]">
+              <span class="text-[var(--muted-foreground)]">العائد الشهري التقريبي</span>
+              <span id="simMonthlyIncome" class="font-semibold tabular-nums text-[var(--foreground)]"></span>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          ملاحظة: الأرقام تقديرية لأغراض التخطيط فقط ولا تشمل ضرائب أو رسوم. كما يمكنك مقارنة العائد بمعدل التضخم الفعلي لاتخاذ القرار الأنسب.
+        </p>
+      </section>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>يتم حفظ كل التعديلات تلقائياً داخل هذا المتصفح.</span>
+      <span id="organizerFooter"></span>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/50 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <h2 class="text-base font-bold text-[var(--foreground)]">إعدادات الجمعية</h2>
+        <button id="btnCloseSettings" type="button" class="rounded-lg p-1.5 hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer" aria-label="إغلاق">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="space-y-1 text-xs">
+            <span class="font-medium text-[var(--muted-foreground)]">تاريخ البداية</span>
+            <input id="cfgStartDate" type="date" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+          </label>
+          <label class="space-y-1 text-xs">
+            <span class="font-medium text-[var(--muted-foreground)]">عدد الأفراد (الشهور)</span>
+            <input id="cfgMembers" type="number" min="2" max="120" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] tabular-nums" />
+          </label>
+          <label class="space-y-1 text-xs sm:col-span-2">
+            <span class="font-medium text-[var(--muted-foreground)]">القسط الشهري (جنيه)</span>
+            <input id="cfgInstallment" type="number" min="100" step="50" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] tabular-nums" />
+          </label>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-secondary-40 p-3 space-y-3">
+          <div class="text-xs font-semibold text-[var(--foreground)]">ترتيب ونسب القبض</div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">دور القبض الأول (نفر)</span>
+              <input id="cfgPayout1Turn" type="number" min="1" max="120" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] tabular-nums" />
+            </label>
+            <label class="space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">نسبة القبض الأول (%)</span>
+              <input id="cfgPayout1Pct" type="number" min="0" max="100" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] tabular-nums" />
+            </label>
+            <label class="space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">دور القبض الثاني (نفر)</span>
+              <input id="cfgPayout2Turn" type="number" min="1" max="120" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] tabular-nums" />
+            </label>
+            <label class="space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">نسبة القبض الثاني (%)</span>
+              <input id="cfgPayout2Pct" type="number" min="0" max="100" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] tabular-nums" />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            <span>حساب سريع لـ «11 من الآخر»:</span>
+            <button id="btnSetBack11Exact" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer tabular-nums">نفر 40 (50−11+1)</button>
+            <button id="btnSetBack11Minus" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer tabular-nums">نفر 39 (50−11)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="space-y-1 text-xs">
+            <span class="font-medium text-[var(--muted-foreground)]">اسم منظم الجمعية (اختياري)</span>
+            <input id="cfgOrganizer" type="text" placeholder="مثال: أ. محمد" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+          </label>
+          <label class="space-y-1 text-xs">
+            <span class="font-medium text-[var(--muted-foreground)]">طريقة الدفع المعتادة (اختياري)</span>
+            <input id="cfgDefaultMethod" type="text" placeholder="مثال: انستاباي / كاش" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+          <button id="btnResetAll" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-[var(--error)] hover:bg-error-10 transition cursor-pointer">
+            إعادة تعيين الكل
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btnCancelSettings" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer">إلغاء</button>
+            <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">حفظ التعديلات</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/50 backdrop-blur-[1px]">
+    <div class="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <h2 class="text-base font-bold text-[var(--foreground)]">نسخ احتياطي واستعادة</h2>
+        <button id="btnCloseBackup" type="button" class="rounded-lg p-1.5 hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer" aria-label="إغلاق">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)]">
+        تقدر تحفظ ملف نسخة احتياطية من كل علامات الدفع والملاحظات وتستعيده على أي جهاز أو متصفح تاني.
+      </p>
+      <div class="grid grid-cols-1 gap-2.5">
+        <button id="btnDownloadJson" type="button" class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          تحميل نسخة احتياطية (JSON)
+        </button>
+        <label class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold text-center border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer">
+          استعادة من ملف JSON
+          <input id="inputRestoreJson" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+      </div>
+      <div id="backupStatus" class="text-xs text-center text-[var(--muted-foreground)]"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs font-medium text-[var(--foreground)] shadow-lg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'gameya_dashboard_state_v1';
+      const AR_MONTHS = [
+        'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+        'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+      ];
+
+      const DEFAULT_STATE = {
+        config: {
+          startDate: '2026-10-01',
+          members: 50,
+          installment: 10000,
+          payout1Turn: 11,
+          payout1Pct: 50,
+          payout2Turn: 40, // 11th from the end: 50 - 11 + 1 = 40
+          payout2Pct: 50,
+          organizer: '',
+          defaultMethod: ''
+        },
+        paid: {},             // { [turn]: true }
+        payoutReceived: {},   // { [turn]: true }
+        notes: {},            // { [turn]: string }
+        ui: {
+          tab: 'overview',
+          netPayoutMode: false,
+          simRate: 18,
+          simMonths: null
+        }
+      };
+
+      let state = loadState();
+      let scheduleCache = [];
+      let chartPointsCache = [];
+
+      // Safe localStorage helpers
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            config: { ...DEFAULT_STATE.config, ...(parsed.config || {}) },
+            paid: parsed.paid || {},
+            payoutReceived: parsed.payoutReceived || {},
+            notes: parsed.notes || {},
+            ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
+          };
+        } catch (e) {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors in sandboxed iframes
+        }
+      }
+
+      // Date helpers (timezone-safe local YYYY-MM-DD parsing)
+      function parseDateParts(iso) {
+        const [y, m, d] = (iso || '2026-10-01').split('-').map(Number);
+        return { y: y || 2026, m: (m || 10) - 1, d: d || 1 };
+      }
+
+      function addMonthsDate(iso, offset) {
+        const { y, m, d } = parseDateParts(iso);
+        const dt = new Date(y, m + offset, 1);
+        const lastDay = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+        dt.setDate(Math.min(d, lastDay));
+        return dt;
+      }
+
+      function formatArDate(dt) {
+        return `${dt.getDate()} ${AR_MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+
+      function formatArMonthYear(dt) {
+        return `${AR_MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+
+      function formatMoney(n, showSign = false) {
+        const rounded = Math.round(n);
+        const abs = Math.abs(rounded).toLocaleString('en-US');
+        if (rounded < 0) return `-${abs} ج.م`;
+        if (showSign && rounded > 0) return `+${abs} ج.م`;
+        return `${abs} ج.م`;
+      }
+
+      function formatShortK(n) {
+        const abs = Math.abs(n);
+        const sign = n < 0 ? '-' : (n > 0 ? '' : '');
+        if (abs >= 1000) {
+          const val = abs / 1000;
+          return `${sign}${Number.isInteger(val) ? val : val.toFixed(1)} ألف`;
+        }
+        return `${sign}${abs}`;
+      }
+
+      function daysDiffFromToday(targetDate) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const target = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+        return Math.round((target - today) / (1000 * 60 * 60 * 24));
+      }
+
+      function formatCountdown(days) {
+        if (days === 0) return 'اليوم!';
+        if (days < 0) {
+          const ago = Math.abs(days);
+          return `مضى منذ ${ago} يوم`;
+        }
+        if (days < 31) return `متبقي ${days} يوم`;
+        const years = Math.floor(days / 365);
+        const remDaysAfterYears = days % 365;
+        const months = Math.floor(remDaysAfterYears / 30);
+        const remDays = remDaysAfterYears % 30;
+        const parts = [];
+        if (years === 1) parts.push('سنة');
+        else if (years === 2) parts.push('سنتان');
+        else if (years > 2) parts.push(`${years} سنوات`);
+        if (months === 1) parts.push('شهر');
+        else if (months === 2) parts.push('شهران');
+        else if (months > 2 && months <= 10) parts.push(`${months} شهور`);
+        else if (months > 10) parts.push(`${months} شهر`);
+        if (years === 0 && remDays > 0) parts.push(`${remDays} يوم`);
+        return `متبقي ${parts.join(' و ')}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      // Compute full 50-month schedule
+      function buildSchedule() {
+        const c = state.config;
+        const totalPot = c.members * c.installment;
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        let cumPaidPlanned = 0;
+        let cumReceivedPlanned = 0;
+        const rows = [];
+
+        for (let i = 1; i <= c.members; i++) {
+          const dt = addMonthsDate(c.startDate, i - 1);
+          const isDueOrPast = dt <= today;
+          const isCurrentMonth = dt.getFullYear() === today.getFullYear() && dt.getMonth() === today.getMonth();
+
+          let payoutAmount = 0;
+          let payoutLabel = '';
+          const parts = [];
+          if (i === c.payout1Turn && c.payout1Pct > 0) {
+            payoutAmount += (totalPot * c.payout1Pct) / 100;
+            parts.push(`القبض الأول (${c.payout1Pct}%)`);
+          }
+          if (i === c.payout2Turn && c.payout2Pct > 0) {
+            payoutAmount += (totalPot * c.payout2Pct) / 100;
+            const fromEnd = c.members - i + 1;
+            parts.push(`القبض الثاني (${c.payout2Pct}%) — ${fromEnd} من الآخر`);
+          }
+          payoutLabel = parts.join(' + ');
+
+          cumPaidPlanned += c.installment;
+          cumReceivedPlanned += payoutAmount;
+          const plannedNet = cumReceivedPlanned - cumPaidPlanned;
+
+          const isPaid = Boolean(state.paid[i]);
+          const isPayoutReceived = Boolean(state.payoutReceived[i]);
+
+          rows.push({
+            turn: i,
+            fromEnd: c.members - i + 1,
+            date: dt,
+            year: dt.getFullYear(),
+            dateStr: formatArDate(dt),
+            monthYearStr: formatArMonthYear(dt),
+            installment: c.installment,
+            payoutAmount,
+            payoutLabel,
+            isPayout: payoutAmount > 0,
+            isPaid,
+            isPayoutReceived,
+            isDueOrPast,
+            isCurrentMonth,
+            daysFromToday: daysDiffFromToday(dt),
+            cumPaidPlanned,
+            cumReceivedPlanned,
+            plannedNet,
+            note: state.notes[i] || ''
+          });
+        }
+
+        scheduleCache = rows;
+        return rows;
+      }
+
+      // Summary metrics
+      function computeMetrics(rows) {
+        const c = state.config;
+        const totalPot = c.members * c.installment;
+        const dueRows = rows.filter(r => r.isDueOrPast);
+        const unpaidDueRows = dueRows.filter(r => !r.isPaid);
+        const paidRows = rows.filter(r => r.isPaid);
+        const actualPaid = paidRows.reduce((s, r) => s + r.installment, 0);
+        const actualReceived = rows.reduce((s, r) => s + (r.isPayout && r.isPayoutReceived ? r.payoutAmount : 0), 0);
+        const remainingToPay = totalPot - actualPaid;
+        const netActual = actualReceived - actualPaid;
+        const currentRow = rows.find(r => r.isCurrentMonth) || null;
+        const nextUnpaidPayout = rows.find(r => r.isPayout && !r.isPayoutReceived) || null;
+        const payout1Row = rows.find(r => r.turn === c.payout1Turn) || null;
+        const payout2Row = rows.find(r => r.turn === c.payout2Turn) || null;
+        const endRow = rows[rows.length - 1] || null;
+        const startRow = rows[0] || null;
+
+        // Break-even (after first payout while plannedNet returns to <= 0)
+        let breakEvenRow = null;
+        let maxNegativeRow = rows[0];
+        let peakPositiveRow = rows[0];
+        let passedFirstPayout = false;
+        for (const r of rows) {
+          if (r.isPayout) passedFirstPayout = true;
+          if (r.plannedNet < maxNegativeRow.plannedNet) maxNegativeRow = r;
+          if (r.plannedNet > peakPositiveRow.plannedNet) peakPositiveRow = r;
+          if (passedFirstPayout && !breakEvenRow && r.plannedNet === 0 && r.turn < c.members) {
+            breakEvenRow = r;
+          }
+        }
+
+        return {
+          totalPot,
+          dueCount: dueRows.length,
+          unpaidDueRows,
+          paidCount: paidRows.length,
+          remainingCount: c.members - paidRows.length,
+          actualPaid,
+          actualReceived,
+          remainingToPay,
+          netActual,
+          currentRow,
+          nextUnpaidPayout,
+          payout1Row,
+          payout2Row,
+          startRow,
+          endRow,
+          breakEvenRow,
+          maxNegativeRow,
+          peakPositiveRow
+        };
+      }
+
+      // Render Header + Due Banner
+      function renderHeader(metrics) {
+        const c = state.config;
+        document.getElementById('headerSubtitle').textContent =
+          `${c.members} فرد • ${formatMoney(c.installment)} / شهر • الإجمالي ${formatMoney(metrics.totalPot)} • تبدأ ${metrics.startRow ? metrics.startRow.dateStr : ''}`;
+
+        const badge = document.getElementById('liveMonthBadge');
+        if (metrics.currentRow) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>الشهر ${metrics.currentRow.turn} من ${c.members} • ${metrics.currentRow.monthYearStr}`;
+        } else if (metrics.startRow && metrics.startRow.daysFromToday > 0) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>تبدأ بعد ${metrics.startRow.daysFromToday} يوم`;
+        } else {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span>منتهية`;
+        }
+
+        const dueBanner = document.getElementById('dueBanner');
+        if (metrics.unpaidDueRows.length > 0) {
+          const count = metrics.unpaidDueRows.length;
+          const total = count * c.installment;
+          const first = metrics.unpaidDueRows[0].monthYearStr;
+          const last = metrics.unpaidDueRows[count - 1].monthYearStr;
+          document.getElementById('dueBannerTitle').textContent =
+            `لديك ${count} ${count === 1 ? 'قسط مستحق' : count === 2 ? 'قسطان مستحقان' : count <= 10 ? 'أقساط مستحقة' : 'قسط مستحق'} حتى اليوم (${formatMoney(total)})`;
+          document.getElementById('dueBannerDesc').textContent =
+            count === 1
+              ? `قسط شهر ${first} غير محدد كمدفوع بعد. لو دفعته اضغط الزر لتسجيله فوراً.`
+              : `الأقساط من ${first} حتى ${last} غير محددة كمدفوعة بعد. لو دفعتها كلها تقدر تحددها بضغطة واحدة.`;
+          dueBanner.classList.remove('hidden');
+        } else {
+          dueBanner.classList.add('hidden');
+        }
+
+        const orgFooter = document.getElementById('organizerFooter');
+        const infoParts = [];
+        if (c.organizer) infoParts.push(`المنظم: ${c.organizer}`);
+        if (c.defaultMethod) infoParts.push(`طريقة الدفع: ${c.defaultMethod}`);
+        orgFooter.textContent = infoParts.join(' • ');
+      }
+
+      // Render KPI Cards
+      function renderKPIs(metrics) {
+        const c = state.config;
+        const pctPaid = Math.round((metrics.paidCount / c.members) * 100);
+        const pctReceived = metrics.totalPot > 0 ? Math.round((metrics.actualReceived / metrics.totalPot) * 100) : 0;
+        const nextPay = metrics.nextUnpaidPayout;
+        const netColor = metrics.netActual > 0
+          ? 'text-[var(--success)]'
+          : metrics.netActual < 0
+            ? 'text-[var(--warning)]'
+            : 'text-[var(--foreground)]';
+
+        const cards = [
+          {
+            label: 'المدفوع فعلياً',
+            value: formatMoney(metrics.actualPaid),
+            sub: `${metrics.paidCount} من ${c.members} شهر • متبقي ${formatMoney(metrics.remainingToPay)}`,
+            barPct: pctPaid,
+            barColor: 'var(--success)',
+            extra: `${pctPaid}%`
+          },
+          {
+            label: 'المقبوض فعلياً',
+            value: formatMoney(metrics.actualReceived),
+            sub: `من إجمالي ${formatMoney(metrics.totalPot)} (${pctReceived}%)`,
+            barPct: pctReceived,
+            barColor: 'var(--chart-2)',
+            extra: `${[metrics.payout1Row, metrics.payout2Row].filter(r => r && r.isPayoutReceived).length} / 2`
+          },
+          {
+            label: 'صافي المركز الحالي',
+            value: formatMoney(metrics.netActual, true),
+            valueClass: netColor,
+            sub: metrics.netActual > 0
+              ? 'أنت قابض أكتر من اللي دفعته حالياً'
+              : metrics.netActual < 0
+                ? 'أنت دافع أكتر من اللي قبضته حالياً'
+                : 'متوازن (المقبوض = المدفوع)',
+            pill: metrics.breakEvenRow ? `التعادل: نفر ${metrics.breakEvenRow.turn} (${metrics.breakEvenRow.monthYearStr})` : ''
+          },
+          {
+            label: nextPay ? 'القبض القادم' : 'حالة القبض',
+            value: nextPay ? formatMoney(nextPay.payoutAmount) : 'مكتمل',
+            sub: nextPay
+              ? `نفر ${nextPay.turn} • ${nextPay.dateStr}`
+              : 'تم تسجيل استلام كل المبالغ',
+            pill: nextPay ? formatCountdown(nextPay.daysFromToday) : 'الحمد لله',
+            pillHighlight: Boolean(nextPay)
+          }
+        ];
+
+        document.getElementById('kpiGrid').innerHTML = cards.map(card => `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-2.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">${card.label}</span>
+              ${card.extra ? `<span class="text-xs font-semibold tabular-nums text-[var(--muted-foreground)]">${card.extra}</span>` : ''}
+            </div>
+            <div class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums ${card.valueClass || 'text-[var(--foreground)]'}">${card.value}</div>
+            ${typeof card.barPct === 'number' ? `
+              <div class="h-1.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${card.barPct}%; background: ${card.barColor}"></div>
+              </div>
+            ` : ''}
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="text-xs text-[var(--muted-foreground)]">${card.sub}</span>
+              ${card.pill ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium ${card.pillHighlight ? 'bg-primary-15 text-[var(--primary)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${card.pill}</span>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Two Payout Highlight Cards
+      function renderPayoutCards(metrics) {
+        const c = state.config;
+        const items = [
+          {
+            row: metrics.payout1Row,
+            title: 'القبض الأول (نصف المبلغ)',
+            desc: `النفر #${c.payout1Turn} من البداية • ${c.payout1Pct}% من الإجمالي`
+          },
+          {
+            row: metrics.payout2Row,
+            title: 'القبض الثاني (النصف الثاني)',
+            desc: `النفر #${c.payout2Turn} (${metrics.payout2Row ? metrics.payout2Row.fromEnd : ''} من الآخر) • ${c.payout2Pct}% من الإجمالي`
+          }
+        ];
+
+        document.getElementById('payoutCards').innerHTML = items.map(({ row, title, desc }) => {
+          if (!row) return '';
+          const netMonth = row.payoutAmount - row.installment;
+          const isRec = row.isPayoutReceived;
+          return `
+            <div class="rounded-xl border ${isRec ? 'border-success-50' : 'border-[var(--border)]'} bg-[var(--card)] p-4 flex flex-col gap-3 min-w-0">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-sm font-bold text-[var(--foreground)]">${title}</h3>
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium ${isRec ? 'bg-success-15 text-[var(--success)]' : 'bg-primary-15 text-[var(--primary)]'}">
+                      ${isRec ? 'تم القبض ✓' : formatCountdown(row.daysFromToday)}
+                    </span>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)]">${desc}</p>
+                </div>
+                <div class="text-left shrink-0">
+                  <div class="text-lg font-bold tabular-nums text-[var(--foreground)]">${formatMoney(row.payoutAmount)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${row.dateStr}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 rounded-lg bg-secondary-50 p-2.5 text-center text-xs">
+                <div>
+                  <div class="text-[var(--muted-foreground)]">صافي الشهر</div>
+                  <div class="font-semibold tabular-nums text-[var(--foreground)]">${formatMoney(netMonth)}</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)]">مدفوع حتى حينه</div>
+                  <div class="font-semibold tabular-nums text-[var(--foreground)]">${formatMoney(row.cumPaidPlanned)}</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)]">المركز بعدها</div>
+                  <div class="font-semibold tabular-nums ${row.plannedNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${formatMoney(row.plannedNet, true)}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-xs text-[var(--muted-foreground)]">قسط شهر القبض (${formatMoney(row.installment)}) يُخصم أو يُدفع بشكل عادي</span>
+                <button data-toggle-payout="${row.turn}" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${isRec ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'}">
+                  ${isRec ? 'إلغاء تأكيد القبض' : 'تأكيد استلام القبض'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Milestones Timeline
+      function renderMilestones(metrics) {
+        const items = [];
+        if (metrics.startRow) {
+          items.push({
+            label: 'بداية الجمعية',
+            date: metrics.startRow.dateStr,
+            sub: `النفر #1 • أول قسط ${formatMoney(state.config.installment)}`,
+            tone: 'success',
+            done: metrics.startRow.daysFromToday <= 0
+          });
+        }
+        if (metrics.currentRow) {
+          items.push({
+            label: 'نحن الآن هنا',
+            date: formatArDate(new Date()),
+            sub: `الشهر #${metrics.currentRow.turn} (${metrics.currentRow.monthYearStr})`,
+            tone: 'primary',
+            active: true
+          });
+        }
+        if (metrics.payout1Row) {
+          items.push({
+            label: 'استلام النصف الأول',
+            date: metrics.payout1Row.dateStr,
+            sub: `النفر #${metrics.payout1Row.turn} • ${formatMoney(metrics.payout1Row.payoutAmount)}`,
+            tone: 'chart2',
+            done: metrics.payout1Row.isPayoutReceived
+          });
+        }
+        if (metrics.breakEvenRow) {
+          items.push({
+            label: 'نقطة التعادل',
+            date: metrics.breakEvenRow.dateStr,
+            sub: `النفر #${metrics.breakEvenRow.turn} • المدفوع = المقبوض (${formatMoney(metrics.breakEvenRow.cumPaidPlanned)})`,
+            tone: 'muted',
+            done: metrics.breakEvenRow.daysFromToday <= 0
+          });
+        }
+        if (metrics.payout2Row) {
+          items.push({
+            label: 'استلام النصف الثاني',
+            date: metrics.payout2Row.dateStr,
+            sub: `النفر #${metrics.payout2Row.turn} (${metrics.payout2Row.fromEnd} من الآخر) • ${formatMoney(metrics.payout2Row.payoutAmount)}`,
+            tone: 'chart2',
+            done: metrics.payout2Row.isPayoutReceived
+          });
+        }
+        if (metrics.endRow) {
+          items.push({
+            label: 'نهاية الجمعية',
+            date: metrics.endRow.dateStr,
+            sub: `النفر #${metrics.endRow.turn} • آخر قسط وإجمالي ${formatMoney(metrics.totalPot)}`,
+            tone: 'success',
+            done: metrics.endRow.daysFromToday <= 0 && metrics.remainingCount === 0
+          });
+        }
+
+        const dotColor = {
+          success: 'var(--success)',
+          primary: 'var(--primary)',
+          chart2: 'var(--chart-2)',
+          muted: 'var(--muted-foreground)'
+        };
+
+        document.getElementById('milestonesList').innerHTML = items.map((m, idx) => `
+          <div class="flex items-start gap-3">
+            <div class="flex flex-col items-center shrink-0 pt-1">
+              <span class="w-3 h-3 rounded-full ring-4 ${m.active ? 'ring-primary-20' : 'ring-transparent'}" style="background: ${dotColor[m.tone]}"></span>
+              ${idx < items.length - 1 ? `<span class="w-px h-7 bg-[var(--border)] mt-1"></span>` : ''}
+            </div>
+            <div class="min-w-0 flex-1 pb-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${m.label}</span>
+                <span class="text-xs tabular-nums text-[var(--muted-foreground)]">${m.date}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${m.sub}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render 50-Month Visual Matrix
+      function renderMatrix(rows, metrics) {
+        const html = rows.map(r => {
+          let cls = 'bg-secondary-60 border-[var(--border)] text-[var(--foreground)]';
+          let subIcon = '';
+          if (r.isPaid) {
+            cls = 'bg-success-15 border-[var(--success)] text-[var(--foreground)]';
+            subIcon = '✓';
+          } else if (r.isDueOrPast) {
+            cls = 'bg-warning-15 border-[var(--warning)] text-[var(--foreground)]';
+            subIcon = '!';
+          }
+          if (r.isPayout) {
+            cls = r.isPaid
+              ? 'bg-success-20 border-[var(--primary)] text-[var(--foreground)] ring-1 ring-[var(--primary)]'
+              : 'bg-primary-15 border-[var(--primary)] text-[var(--foreground)]';
+            subIcon = '★';
+          }
+          const shortMonth = AR_MONTHS[r.date.getMonth()];
+          const yr = String(r.year).slice(-2);
+          return `
+            <button
+              type="button"
+              data-toggle-paid="${r.turn}"
+              title="نفر ${r.turn} — ${r.dateStr}${r.isPayout ? ' — ' + r.payoutLabel : ''}${r.isPaid ? ' (مدفوع)' : r.isDueOrPast ? ' (مستحق)' : ' (قادم)'}"
+              class="rounded-lg border p-1.5 sm:p-2 flex flex-col items-center justify-center gap-0.5 transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer min-w-0 ${cls}"
+            >
+              <div class="flex items-center gap-1 text-xs font-bold tabular-nums leading-tight">
+                <span>${r.turn}</span>
+                ${subIcon ? `<span class="text-xs leading-none">${subIcon}</span>` : ''}
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] leading-tight truncate max-w-full">${shortMonth} ${yr}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('monthMatrix').innerHTML = html;
+        document.getElementById('matrixSummary').innerHTML = `
+          <span>المدفوع: <strong class="text-[var(--foreground)] tabular-nums">${metrics.paidCount}</strong> • المستحق غير المدفوع: <strong class="text-[var(--warning)] tabular-nums">${metrics.unpaidDueRows.length}</strong> • القادم: <strong class="text-[var(--foreground)] tabular-nums">${rows.filter(r => !r.isDueOrPast && !r.isPaid).length}</strong></span>
+          <span>شهور القبض: <strong class="text-[var(--primary)] tabular-nums">#${state.config.payout1Turn} و #${state.config.payout2Turn}</strong></span>
+        `;
+      }
+
+      // Helper to read resolved CSS variable colors for SVG
+      function getCssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888888';
+      }
+
+      // Interactive SVG Cashflow Chart
+      function renderCashflowChart(rows) {
+        const svg = document.getElementById('cashflowSvg');
+        const wrap = document.getElementById('cashflowChartWrap');
+        const W = Math.max(540, Math.min(820, wrap.clientWidth || 720));
+        const H = 270;
+        const pad = { top: 24, right: 20, bottom: 34, left: 62 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const totalPot = state.config.members * state.config.installment;
+        let minY = 0;
+        let maxY = totalPot;
+        for (const r of rows) {
+          if (r.plannedNet < minY) minY = r.plannedNet;
+          if (r.plannedNet > maxY) maxY = r.plannedNet;
+        }
+        // Round bounds neatly
+        const step = totalPot >= 400000 ? 100000 : totalPot >= 100000 ? 50000 : 10000;
+        minY = Math.floor(minY / step) * step;
+        maxY = Math.ceil(maxY / step) * step;
+        if (maxY === minY) maxY += step;
+
+        const xOf = (idx) => pad.left + (idx / Math.max(1, rows.length - 1)) * plotW;
+        const yOf = (val) => pad.top + plotH - ((val - minY) / (maxY - minY)) * plotH;
+
+        const cBorder = getCssVar('--border');
+        const cMuted = getCssVar('--muted-foreground');
+        const cFg = getCssVar('--foreground');
+        const cNet = getCssVar('--chart-1');
+        const cRec = getCssVar('--chart-2');
+        const cPaid = getCssVar('--chart-3');
+        const cPrimary = getCssVar('--primary');
+
+        // Grid lines
+        const ticks = [];
+        for (let v = minY; v <= maxY; v += step) ticks.push(v);
+        const gridSvg = ticks.map(v => {
+          const y = yOf(v);
+          const isZero = v === 0;
+          return `
+            <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}"
+              stroke="${isZero ? cFg : cBorder}" stroke-opacity="${isZero ? 0.35 : 0.6}"
+              stroke-dasharray="${isZero ? '' : '3 3'}" />
+            <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="${cMuted}" font-size="12">${formatShortK(v)}</text>
+          `;
+        }).join('');
+
+        // X labels (turn 1, 10, 20, 30, 40, 50 or dynamic)
+        const xLabelsIdx = new Set([0, rows.length - 1]);
+        for (let t = 10; t < rows.length; t += 10) xLabelsIdx.add(t - 1);
+        rows.forEach((r, i) => { if (r.isPayout) xLabelsIdx.add(i); });
+
+        const xSvg = Array.from(xLabelsIdx).sort((a, b) => a - b).map(i => {
+          const r = rows[i];
+          const x = xOf(i);
+          return `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="${r.isPayout ? cPrimary : cMuted}" font-weight="${r.isPayout ? '700' : '400'}" font-size="12">#${r.turn}</text>`;
+        }).join('');
+
+        // Polyline paths
+        const pathPaid = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(r.cumPaidPlanned).toFixed(1)}`).join(' ');
+        const pathRec = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(r.cumReceivedPlanned).toFixed(1)}`).join(' ');
+        const pathNet = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(r.plannedNet).toFixed(1)}`).join(' ');
+
+        // Area under net relative to 0
+        const y0 = yOf(0);
+        const areaNet = `${pathNet} L ${xOf(rows.length - 1).toFixed(1)} ${y0.toFixed(1)} L ${xOf(0).toFixed(1)} ${y0.toFixed(1)} Z`;
+
+        // Payout marker dots
+        const payoutMarkers = rows.map((r, i) => {
+          if (!r.isPayout) return '';
+          const x = xOf(i);
+          const y = yOf(r.plannedNet);
+          return `
+            <line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + plotH}" stroke="${cPrimary}" stroke-dasharray="4 3" stroke-opacity="0.45" />
+            <circle cx="${x}" cy="${y}" r="5" fill="${cNet}" stroke="${getCssVar('--card')}" stroke-width="2" />
+            <text x="${x}" y="${pad.top - 7}" text-anchor="middle" fill="${cPrimary}" font-size="12" font-weight="600">${formatShortK(r.payoutAmount)}</text>
+          `;
+        }).join('');
+
+        // Current month vertical indicator
+        const curIdx = rows.findIndex(r => r.isCurrentMonth);
+        const curMarker = curIdx >= 0 ? `
+          <line x1="${xOf(curIdx)}" y1="${pad.top}" x2="${xOf(curIdx)}" y2="${pad.top + plotH}" stroke="${getCssVar('--success')}" stroke-width="1.5" stroke-opacity="0.7" />
+        ` : '';
+
+        chartPointsCache = rows.map((r, i) => ({ x: xOf(i), y: yOf(r.plannedNet), row: r }));
+
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = `
+          ${gridSvg}
+          ${curMarker}
+          ${xSvg}
+          <path d="${areaNet}" fill="${cNet}" fill-opacity="0.12" />
+          <path d="${pathPaid}" fill="none" stroke="${cPaid}" stroke-width="2" stroke-dasharray="5 3" />
+          <path d="${pathRec}" fill="none" stroke="${cRec}" stroke-width="2.2" />
+          <path d="${pathNet}" fill="none" stroke="${cNet}" stroke-width="2.6" />
+          ${payoutMarkers}
+          <line id="hoverGuide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="${cFg}" stroke-opacity="0.25" visibility="hidden" />
+          <circle id="hoverDot" cx="0" cy="0" r="4.5" fill="${cNet}" stroke="${getCssVar('--card')}" stroke-width="2" visibility="hidden" />
+          <rect id="hoverOverlay" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor: crosshair" />
+        `;
+
+        const overlay = svg.querySelector('#hoverOverlay');
+        const guide = svg.querySelector('#hoverGuide');
+        const dot = svg.querySelector('#hoverDot');
+        const tip = document.getElementById('chartTooltip');
+
+        function handleMove(clientX) {
+          const rect = svg.getBoundingClientRect();
+          const relX = ((clientX - rect.left) / rect.width) * W;
+          let best = chartPointsCache[0];
+          let minD = Infinity;
+          for (const p of chartPointsCache) {
+            const d = Math.abs(p.x - relX);
+            if (d < minD) { minD = d; best = p; }
+          }
+          if (!best) return;
+          guide.setAttribute('x1', best.x);
+          guide.setAttribute('x2', best.x);
+          guide.setAttribute('visibility', 'visible');
+          dot.setAttribute('cx', best.x);
+          dot.setAttribute('cy', best.y);
+          dot.setAttribute('visibility', 'visible');
+
+          const r = best.row;
+          tip.innerHTML = `
+            <div class="font-bold text-[var(--foreground)]">نفر #${r.turn} • ${r.monthYearStr}</div>
+            <div class="text-[var(--muted-foreground)]">إجمالي المدفوع: <span class="font-semibold tabular-nums text-[var(--foreground)]">${formatMoney(r.cumPaidPlanned)}</span></div>
+            <div class="text-[var(--muted-foreground)]">إجمالي المقبوض: <span class="font-semibold tabular-nums text-[var(--foreground)]">${formatMoney(r.cumReceivedPlanned)}</span></div>
+            <div class="text-[var(--muted-foreground)]">صافي المركز: <span class="font-bold tabular-nums ${r.plannedNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${formatMoney(r.plannedNet, true)}</span></div>
+            ${r.isPayout ? `<div class="font-semibold text-[var(--primary)]">★ ${r.payoutLabel}</div>` : ''}
+          `;
+          tip.classList.remove('hidden');
+          const tipW = tip.offsetWidth || 180;
+          const wrapW = wrap.clientWidth || 600;
+          const pxX = (best.x / W) * rect.width;
+          const leftPos = Math.min(Math.max(8, pxX - tipW / 2), Math.max(8, wrapW - tipW - 8));
+          tip.style.left = `${leftPos}px`;
+          tip.style.top = `10px`;
+        }
+
+        function handleLeave() {
+          guide.setAttribute('visibility', 'hidden');
+          dot.setAttribute('visibility', 'hidden');
+          tip.classList.add('hidden');
+        }
+
+        overlay.addEventListener('mousemove', (e) => handleMove(e.clientX));
+        overlay.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) handleMove(e.touches[0].clientX);
+        }, { passive: true });
+        overlay.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) handleMove(e.touches[0].clientX);
+        }, { passive: true });
+        overlay.addEventListener('mouseleave', handleLeave);
+      }
+
+      // Render Schedule Table & Mobile Cards
+      function renderSchedule(rows) {
+        const yearSelect = document.getElementById('filterYear');
+        const currentYearVal = yearSelect.value;
+        const years = Array.from(new Set(rows.map(r => r.year)));
+        yearSelect.innerHTML = `<option value="all">كل السنوات</option>` +
+          years.map(y => `<option value="${y}">${y}</option>`).join('');
+        if (years.includes(Number(currentYearVal)) || currentYearVal === 'all') {
+          yearSelect.value = currentYearVal;
+        }
+
+        const q = (document.getElementById('scheduleSearch').value || '').trim().toLowerCase();
+        const statusFilter = document.getElementById('filterStatus').value;
+        const yearFilter = document.getElementById('filterYear').value;
+        const netMode = Boolean(state.ui.netPayoutMode);
+        document.getElementById('toggleNetPayoutMode').checked = netMode;
+
+        const filtered = rows.filter(r => {
+          if (yearFilter !== 'all' && String(r.year) !== yearFilter) return false;
+          if (statusFilter === 'paid' && !r.isPaid) return false;
+          if (statusFilter === 'due' && (!r.isDueOrPast || r.isPaid)) return false;
+          if (statusFilter === 'upcoming' && (r.isDueOrPast || r.isPaid)) return false;
+          if (statusFilter === 'payout' && !r.isPayout) return false;
+          if (q) {
+            const hay = `${r.turn} ${r.dateStr} ${r.monthYearStr} ${r.payoutLabel} ${r.note}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('scheduleCount').textContent = `عرض ${filtered.length} من ${rows.length} شهر`;
+
+        function statusBadge(r) {
+          if (r.isPayout) {
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-15 text-[var(--primary)]">★ شهر قبض</span>`;
+          }
+          if (r.isPaid) {
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-15 text-[var(--success)]">مدفوع</span>`;
+          }
+          if (r.isDueOrPast) {
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-warning-15 text-[var(--warning)]">مستحق</span>`;
+          }
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)]">قادم</span>`;
+        }
+
+        // Desktop rows
+        document.getElementById('scheduleTableBody').innerHTML = filtered.map(r => {
+          const displayedPayout = r.isPayout
+            ? (netMode ? r.payoutAmount - r.installment : r.payoutAmount)
+            : 0;
+          return `
+            <tr class="${r.isPayout ? 'bg-primary-5' : r.isCurrentMonth ? 'bg-success-5' : ''} hover:bg-secondary-40 transition">
+              <td class="py-2.5 px-3">
+                <input type="checkbox" data-toggle-paid="${r.turn}" ${r.isPaid ? 'checked' : ''} class="w-4 h-4 accent-[var(--primary)] cursor-pointer align-middle" aria-label="تحديد شهر ${r.turn} كمدفوع" />
+              </td>
+              <td class="py-2.5 px-3 font-bold tabular-nums text-[var(--foreground)]">
+                #${r.turn}
+                ${r.isPayout && r.turn === state.config.payout2Turn ? `<div class="text-xs font-normal text-[var(--muted-foreground)]">${r.fromEnd} من الآخر</div>` : ''}
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <div class="font-medium text-[var(--foreground)]">${r.dateStr}</div>
+                ${r.isCurrentMonth ? `<span class="text-xs text-[var(--success)]">الشهر الحالي</span>` : ''}
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${statusBadge(r)}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap tabular-nums text-[var(--foreground)]">${formatMoney(r.installment)}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                ${r.isPayout ? `
+                  <div class="flex flex-col gap-1">
+                    <span class="font-bold tabular-nums text-[var(--primary)]">${formatMoney(displayedPayout)}</span>
+                    <button type="button" data-toggle-payout="${r.turn}" class="self-start text-xs px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer ${r.isPayoutReceived ? 'bg-success-15 text-[var(--success)]' : 'bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]'}">
+                      ${r.isPayoutReceived ? 'تم الاستلام ✓' : 'تأكيد الاستلام'}
+                    </button>
+                  </div>
+                ` : '<span class="text-[var(--muted-foreground)]">—</span>'}
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap tabular-nums text-[var(--muted-foreground)]">${formatMoney(r.cumPaidPlanned)}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap tabular-nums font-semibold ${r.plannedNet > 0 ? 'text-[var(--success)]' : r.plannedNet < 0 ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${formatMoney(r.plannedNet, true)}</td>
+              <td class="py-2.5 px-3 min-w-[160px]">
+                <input type="text" data-note-turn="${r.turn}" value="${escapeHtml(r.note)}" placeholder="ملاحظة / إيصال..." class="w-full rounded border border-transparent hover:border-[var(--border)] focus:border-[var(--primary)] bg-transparent focus:bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none" />
+              </td>
+            </tr>
+          `;
+        }).join('') || `<tr><td colspan="9" class="py-8 text-center text-xs text-[var(--muted-foreground)]">لا توجد نتائج مطابقة للبحث.</td></tr>`;
+
+        // Mobile cards
+        document.getElementById('scheduleMobileList').innerHTML = filtered.map(r => {
+          const displayedPayout = r.isPayout
+            ? (netMode ? r.payoutAmount - r.installment : r.payoutAmount)
+            : 0;
+          return `
+            <div class="rounded-xl border ${r.isPayout ? 'border-primary-50 bg-primary-5' : 'border-[var(--border)] bg-[var(--card)]'} p-3 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                  <input type="checkbox" data-toggle-paid="${r.turn}" ${r.isPaid ? 'checked' : ''} class="w-4 h-4 accent-[var(--primary)] shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-[var(--foreground)] tabular-nums">نفر #${r.turn} • ${r.monthYearStr}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${r.dateStr}</div>
+                  </div>
+                </label>
+                ${statusBadge(r)}
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-[var(--border)]">
+                <div>
+                  <div class="text-[var(--muted-foreground)]">القسط</div>
+                  <div class="font-semibold tabular-nums">${formatMoney(r.installment)}</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)]">القبض</div>
+                  <div class="font-semibold tabular-nums ${r.isPayout ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${r.isPayout ? formatMoney(displayedPayout) : '—'}</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)]">صافي المركز</div>
+                  <div class="font-semibold tabular-nums ${r.plannedNet > 0 ? 'text-[var(--success)]' : r.plannedNet < 0 ? 'text-[var(--warning)]' : 'text-[var(--foreground)]'}">${formatMoney(r.plannedNet, true)}</div>
+                </div>
+              </div>
+              ${r.isPayout ? `
+                <button type="button" data-toggle-payout="${r.turn}" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${r.isPayoutReceived ? 'bg-success-15 text-[var(--success)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+                  ${r.isPayoutReceived ? 'تم استلام القبض ✓' : 'تأكيد استلام القبض'}
+                </button>
+              ` : ''}
+              <input type="text" data-note-turn="${r.turn}" value="${escapeHtml(r.note)}" placeholder="أضف ملاحظة أو رقم إيصال..." class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+            </div>
+          `;
+        }).join('') || `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد نتائج مطابقة.</div>`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      // Render Analytics Tab
+      function renderAnalytics(rows, metrics) {
+        const c = state.config;
+        const stats = [
+          {
+            label: 'إجمالي قيمة الجمعية',
+            value: formatMoney(metrics.totalPot),
+            sub: `${c.members} شهر × ${formatMoney(c.installment)}`
+          },
+          {
+            label: 'أعلى فائض سيولة (بعد القبض الأول)',
+            value: formatMoney(metrics.peakPositiveRow.plannedNet, true),
+            sub: `عند نفر #${metrics.peakPositiveRow.turn} (${metrics.peakPositiveRow.monthYearStr})`,
+            cls: 'text-[var(--success)]'
+          },
+          {
+            label: 'نقطة التعادل',
+            value: metrics.breakEvenRow ? `نفر #${metrics.breakEvenRow.turn}` : 'نهاية الجمعية',
+            sub: metrics.breakEvenRow ? metrics.breakEvenRow.dateStr : (metrics.endRow ? metrics.endRow.dateStr : '')
+          },
+          {
+            label: 'أقصى مبلغ دافعُه مقدماً قبل القبض الثاني',
+            value: formatMoney(metrics.maxNegativeRow.plannedNet, true),
+            sub: `عند نفر #${metrics.maxNegativeRow.turn} (${metrics.maxNegativeRow.monthYearStr})`,
+            cls: metrics.maxNegativeRow.plannedNet < 0 ? 'text-[var(--warning)]' : 'text-[var(--foreground)]'
+          }
+        ];
+
+        document.getElementById('analyticsStats').innerHTML = stats.map(s => `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">${s.label}</div>
+            <div class="text-xl font-bold tabular-nums ${s.cls || 'text-[var(--foreground)]'}">${s.value}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${s.sub}</div>
+          </div>
+        `).join('');
+
+        // Annual breakdown aggregation
+        const byYear = {};
+        for (const r of rows) {
+          if (!byYear[r.year]) byYear[r.year] = { year: r.year, months: 0, paid: 0, received: 0 };
+          byYear[r.year].months += 1;
+          byYear[r.year].paid += r.installment;
+          byYear[r.year].received += r.payoutAmount;
+        }
+        const yearList = Object.values(byYear).sort((a, b) => a.year - b.year);
+
+        document.getElementById('annualTableBody').innerHTML = yearList.map(y => {
+          const net = y.received - y.paid;
+          return `
+            <tr>
+              <td class="py-2.5 px-2 font-bold tabular-nums text-[var(--foreground)]">${y.year}</td>
+              <td class="py-2.5 px-2 tabular-nums text-[var(--muted-foreground)]">${y.months} شهر</td>
+              <td class="py-2.5 px-2 tabular-nums text-[var(--foreground)]">${formatMoney(y.paid)}</td>
+              <td class="py-2.5 px-2 tabular-nums ${y.received > 0 ? 'font-semibold text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${y.received > 0 ? formatMoney(y.received) : '—'}</td>
+              <td class="py-2.5 px-2 tabular-nums font-semibold ${net >= 0 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${formatMoney(net, true)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        renderAnnualChart(yearList);
+        renderSimulator(metrics);
+      }
+
+      function renderAnnualChart(yearList) {
+        const svg = document.getElementById('annualChartSvg');
+        const W = Math.max(320, svg.parentElement.clientWidth || 440);
+        const H = 230;
+        const pad = { top: 20, right: 16, bottom: 32, left: 52 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const maxVal = Math.max(...yearList.flatMap(y => [y.paid, y.received]), 10000);
+        const step = maxVal >= 200000 ? 100000 : maxVal >= 100000 ? 50000 : 25000;
+        const yMax = Math.ceil(maxVal / step) * step;
+
+        const cBorder = getCssVar('--border');
+        const cMuted = getCssVar('--muted-foreground');
+        const cPaid = getCssVar('--chart-3');
+        const cRec = getCssVar('--chart-2');
+
+        const yOf = (v) => pad.top + plotH - (v / yMax) * plotH;
+
+        let grid = '';
+        for (let v = 0; v <= yMax; v += step) {
+          const y = yOf(v);
+          grid += `
+            <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${cBorder}" stroke-dasharray="${v === 0 ? '' : '3 3'}" />
+            <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="${cMuted}" font-size="12">${formatShortK(v)}</text>
+          `;
+        }
+
+        const groupW = plotW / Math.max(1, yearList.length);
+        const barW = Math.min(26, groupW * 0.34);
+
+        const bars = yearList.map((y, idx) => {
+          const cx = pad.left + groupW * idx + groupW / 2;
+          const hPaid = plotH - (yOf(y.paid) - pad.top);
+          const hRec = plotH - (yOf(y.received) - pad.top);
+          return `
+            <rect x="${cx - barW - 2}" y="${yOf(y.paid)}" width="${barW}" height="${Math.max(0, hPaid)}" rx="4" fill="${cPaid}">
+              <title>${y.year} المدفوع: ${formatMoney(y.paid)}</title>
+            </rect>
+            <rect x="${cx + 2}" y="${yOf(y.received)}" width="${barW}" height="${Math.max(0, hRec)}" rx="4" fill="${cRec}">
+              <title>${y.year} المقبوض: ${formatMoney(y.received)}</title>
+            </rect>
+            <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${cMuted}" font-size="12">${y.year}</text>
+          `;
+        }).join('');
+
+        // Legend top
+        const legend = `
+          <g transform="translate(${W - pad.right - 135}, 4)">
+            <rect x="0" y="0" width="10" height="10" rx="2" fill="${cPaid}" />
+            <text x="15" y="10" fill="${cMuted}" font-size="12">المدفوع</text>
+            <rect x="70" y="0" width="10" height="10" rx="2" fill="${cRec}" />
+            <text x="85" y="10" fill="${cMuted}" font-size="12">المقبوض</text>
+          </g>
+        `;
+
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = `${grid}${bars}${legend}`;
+      }
+
+      // What-if Simulator
+      function renderSimulator(metrics) {
+        const principal = metrics.payout1Row ? metrics.payout1Row.payoutAmount : (metrics.totalPot * 0.5);
+        const maxMonths = Math.max(1, state.config.members - (state.config.payout1Turn || 1));
+        const monthsSlider = document.getElementById('simMonths');
+        monthsSlider.max = String(maxMonths);
+        if (state.ui.simMonths === null || state.ui.simMonths > maxMonths) {
+          state.ui.simMonths = maxMonths;
+        }
+
+        const rate = Number(state.ui.simRate);
+        const months = Number(state.ui.simMonths);
+        document.getElementById('simRate').value = String(rate);
+        monthsSlider.value = String(months);
+        document.getElementById('simAmountBadge').textContent = `مبلغ القبض الأول: ${formatMoney(principal)}`;
+        document.getElementById('simRateLabel').textContent = `${rate}%`;
+        document.getElementById('simMonthsLabel').textContent = `${months} شهر`;
+
+        const monthsToPayout2 = metrics.payout2Row && metrics.payout1Row
+          ? Math.max(1, metrics.payout2Row.turn - metrics.payout1Row.turn)
+          : Math.round(maxMonths / 2);
+        document.getElementById('simMonthsHints').innerHTML = `
+          <span>1 شهر</span>
+          <span>حتى القبض التاني (${monthsToPayout2})</span>
+          <span>النهاية (${maxMonths})</span>
+        `;
+
+        const simpleReturn = principal * (rate / 100) * (months / 12);
+        const monthlyRate = rate / 100 / 12;
+        const compoundReturn = principal * (Math.pow(1 + monthlyRate, months) - 1);
+        const monthlyIncome = principal * (rate / 100) / 12;
+
+        document.getElementById('simSimpleReturn').textContent = `+${formatMoney(simpleReturn)}`;
+        document.getElementById('simCompoundReturn').textContent = `+${formatMoney(compoundReturn)}`;
+        document.getElementById('simMonthlyIncome').textContent = `${formatMoney(monthlyIncome)} / شهر`;
+      }
+
+      // Tabs
+      function switchTab(tabName) {
+        state.ui.tab = tabName;
+        saveState();
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.className = active
+            ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer'
+            : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)] transition cursor-pointer';
+          btn.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+        });
+        // Redraw charts after becoming visible so width is exact
+        if (tabName === 'overview') renderCashflowChart(scheduleCache);
+        if (tabName === 'analytics') renderAnalytics(scheduleCache, computeMetrics(scheduleCache));
+      }
+
+      // Full render
+      function renderAll() {
+        const rows = buildSchedule();
+        const metrics = computeMetrics(rows);
+        renderHeader(metrics);
+        renderKPIs(metrics);
+        renderPayoutCards(metrics);
+        renderMilestones(metrics);
+        renderMatrix(rows, metrics);
+        renderSchedule(rows);
+        renderAnalytics(rows, metrics);
+        switchTab(state.ui.tab || 'overview');
+      }
+
+      // Actions
+      function togglePaid(turn) {
+        if (state.paid[turn]) delete state.paid[turn];
+        else state.paid[turn] = true;
+        saveState();
+        renderAll();
+      }
+
+      function togglePayoutReceived(turn) {
+        if (state.payoutReceived[turn]) {
+          delete state.payoutReceived[turn];
+          showToast(`تم إلغاء تأكيد قبض نفر #${turn}`);
+        } else {
+          state.payoutReceived[turn] = true;
+          showToast(`مبروك! تم تسجيل قبض نفر #${turn} ✓`);
+        }
+        saveState();
+        renderAll();
+      }
+
+      function markAllDuePaid() {
+        let added = 0;
+        for (const r of scheduleCache) {
+          if (r.isDueOrPast && !state.paid[r.turn]) {
+            state.paid[r.turn] = true;
+            added++;
+          }
+        }
+        saveState();
+        renderAll();
+        showToast(added > 0 ? `تم تحديد ${added} قسط كمدفوع ✓` : 'كل الأقساط المستحقة مدفوعة بالفعل');
+      }
+
+      function exportCsv() {
+        const headers = ['النفر', 'من الآخر', 'التاريخ', 'الشهر', 'القسط', 'القبض', 'الحالة', 'تم استلام القبض', 'تراكمي المدفوع', 'صافي المركز', 'ملاحظة'];
+        const lines = [headers.join(',')];
+        for (const r of scheduleCache) {
+          const status = r.isPaid ? 'مدفوع' : r.isDueOrPast ? 'مستحق' : 'قادم';
+          const row = [
+            r.turn,
+            r.fromEnd,
+            r.date.toISOString().slice(0, 10),
+            `"${r.monthYearStr}"`,
+            r.installment,
+            r.payoutAmount,
+            `"${status}"`,
+            r.isPayout ? (r.isPayoutReceived ? 'نعم' : 'لا') : '-',
+            r.cumPaidPlanned,
+            r.plannedNet,
+            `"${(r.note || '').replace(/"/g, '""')}"`
+          ];
+          lines.push(row.join(','));
+        }
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gameya-${state.config.members}-months.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير جدول الجمعية بصيغة CSV');
+      }
+
+      // Open / Close Modals
+      function openSettings() {
+        const c = state.config;
+        document.getElementById('cfgStartDate').value = c.startDate;
+        document.getElementById('cfgMembers').value = c.members;
+        document.getElementById('cfgInstallment').value = c.installment;
+        document.getElementById('cfgPayout1Turn').value = c.payout1Turn;
+        document.getElementById('cfgPayout1Pct').value = c.payout1Pct;
+        document.getElementById('cfgPayout2Turn').value = c.payout2Turn;
+        document.getElementById('cfgPayout2Pct').value = c.payout2Pct;
+        document.getElementById('cfgOrganizer').value = c.organizer || '';
+        document.getElementById('cfgDefaultMethod').value = c.defaultMethod || '';
+        document.getElementById('settingsModal').classList.remove('hidden');
+      }
+
+      function closeSettings() {
+        document.getElementById('settingsModal').classList.add('hidden');
+      }
+
+      // Event Delegation
+      document.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('.tab-btn');
+        if (tabBtn) {
+          switchTab(tabBtn.dataset.tab);
+          return;
+        }
+        const payoutBtn = e.target.closest('[data-toggle-payout]');
+        if (payoutBtn) {
+          togglePayoutReceived(Number(payoutBtn.dataset.togglePayout));
+          return;
+        }
+        const matrixBtn = e.target.closest('button[data-toggle-paid]');
+        if (matrixBtn) {
+          togglePaid(Number(matrixBtn.dataset.togglePaid));
+          return;
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const cb = e.target.closest('input[type="checkbox"][data-toggle-paid]');
+        if (cb) {
+          const turn = Number(cb.dataset.togglePaid);
+          if (cb.checked) state.paid[turn] = true;
+          else delete state.paid[turn];
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const noteEl = e.target.closest('[data-note-turn]');
+        if (noteEl) {
+          const turn = Number(noteEl.dataset.noteTurn);
+          state.notes[turn] = noteEl.value;
+          saveState();
+        }
+      });
+
+      // Buttons & filters
+      document.getElementById('btnMarkDuePaid').addEventListener('click', markAllDuePaid);
+      document.getElementById('btnScheduleMarkDue').addEventListener('click', markAllDuePaid);
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnSettings').addEventListener('click', openSettings);
+      document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
+      document.getElementById('btnCancelSettings').addEventListener('click', closeSettings);
+      document.getElementById('settingsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'settingsModal') closeSettings();
+      });
+
+      document.getElementById('btnSetBack11Exact').addEventListener('click', () => {
+        const members = Math.max(11, Number(document.getElementById('cfgMembers').value) || 50);
+        document.getElementById('cfgPayout2Turn').value = String(members - 11 + 1);
+      });
+      document.getElementById('btnSetBack11Minus').addEventListener('click', () => {
+        const members = Math.max(12, Number(document.getElementById('cfgMembers').value) || 50);
+        document.getElementById('cfgPayout2Turn').value = String(members - 11);
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const members = Math.max(2, Number(document.getElementById('cfgMembers').value) || 50);
+        state.config = {
+          startDate: document.getElementById('cfgStartDate').value || '2026-10-01',
+          members,
+          installment: Math.max(100, Number(document.getElementById('cfgInstallment').value) || 10000),
+          payout1Turn: Math.min(members, Math.max(1, Number(document.getElementById('cfgPayout1Turn').value) || 11)),
+          payout1Pct: Math.min(100, Math.max(0, Number(document.getElementById('cfgPayout1Pct').value) || 0)),
+          payout2Turn: Math.min(members, Math.max(1, Number(document.getElementById('cfgPayout2Turn').value) || 40)),
+          payout2Pct: Math.min(100, Math.max(0, Number(document.getElementById('cfgPayout2Pct').value) || 0)),
+          organizer: document.getElementById('cfgOrganizer').value.trim(),
+          defaultMethod: document.getElementById('cfgDefaultMethod').value.trim()
+        };
+        state.ui.simMonths = null;
+        saveState();
+        closeSettings();
+        renderAll();
+        showToast('تم حفظ إعدادات الجمعية ✓');
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        closeSettings();
+        renderAll();
+        showToast('تمت إعادة تعيين البيانات الافتراضية');
+      });
+
+      // Backup Modal
+      const backupModal = document.getElementById('backupModal');
+      document.getElementById('btnBackup').addEventListener('click', () => {
+        document.getElementById('backupStatus').textContent = '';
+        backupModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseBackup').addEventListener('click', () => backupModal.classList.add('hidden'));
+      backupModal.addEventListener('click', (e) => {
+        if (e.target.id === 'backupModal') backupModal.classList.add('hidden');
+      });
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gameya-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById('backupStatus').textContent = 'تم تحميل ملف النسخة الاحتياطية بنجاح ✓';
+      });
+      document.getElementById('inputRestoreJson').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !parsed.config) throw new Error('invalid');
+            state = {
+              config: { ...DEFAULT_STATE.config, ...parsed.config },
+              paid: parsed.paid || {},
+              payoutReceived: parsed.payoutReceived || {},
+              notes: parsed.notes || {},
+              ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
+            };
+            saveState();
+            renderAll();
+            document.getElementById('backupStatus').textContent = 'تمت استعادة البيانات بنجاح ✓';
+            showToast('تمت استعادة النسخة الاحتياطية ✓');
+          } catch {
+            document.getElementById('backupStatus').textContent = 'الملف غير صالح، تأكد من اختيار نسخة احتياطية صحيحة.';
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Schedule filters
+      document.getElementById('scheduleSearch').addEventListener('input', () => renderSchedule(scheduleCache));
+      document.getElementById('filterStatus').addEventListener('change', () => renderSchedule(scheduleCache));
+      document.getElementById('filterYear').addEventListener('change', () => renderSchedule(scheduleCache));
+      document.getElementById('toggleNetPayoutMode').addEventListener('change', (e) => {
+        state.ui.netPayoutMode = e.target.checked;
+        saveState();
+        renderSchedule(scheduleCache);
+      });
+
+      // Simulator sliders
+      document.getElementById('simRate').addEventListener('input', (e) => {
+        state.ui.simRate = Number(e.target.value);
+        saveState();
+        renderSimulator(computeMetrics(scheduleCache));
+      });
+      document.getElementById('simMonths').addEventListener('input', (e) => {
+        state.ui.simMonths = Number(e.target.value);
+        saveState();
+        renderSimulator(computeMetrics(scheduleCache));
+      });
+
+      // Re-render SVG charts on resize or live theme change
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (state.ui.tab === 'overview') renderCashflowChart(scheduleCache);
+          if (state.ui.tab === 'analytics') renderAnalytics(scheduleCache, computeMetrics(scheduleCache));
+        }, 120);
+      });
+      window.addEventListener('themechange', () => {
+        renderCashflowChart(scheduleCache);
+        renderAnalytics(scheduleCache, computeMetrics(scheduleCache));
+      });
+
+      // Theme toggle (standalone browser support)
+      function syncThemeIcon() {
+        const icon = document.getElementById('themeIcon');
+        if (!icon) return;
+        icon.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+      }
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('gameya_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeIcon();
+        window.dispatchEvent(new Event('themechange'));
+      });
+      syncThemeIcon();
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
